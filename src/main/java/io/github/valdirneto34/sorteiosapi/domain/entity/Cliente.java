@@ -38,8 +38,8 @@ public class Cliente {
     @Column(name = "aceite_marketing", nullable = false)
     private boolean aceiteMarketing;
 
-    // Campos de Auditoria de Sistema
     @Column(nullable = false)
+    @Builder.Default
     private boolean ativo = true;
 
     @CreationTimestamp

@@ -40,6 +40,7 @@ public class Loja {
     private String logoUrl;
 
     @Column(nullable = false)
+    @Builder.Default
     private boolean ativo = true;
 
     @CreationTimestamp

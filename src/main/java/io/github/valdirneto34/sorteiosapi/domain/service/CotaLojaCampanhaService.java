@@ -40,7 +40,7 @@ public class CotaLojaCampanhaService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN, "Esta loja não possui cota ou vínculo com esta campanha."));
 
         if (cota.getCuponsGerados() + quantidade > cota.getCotaMaxima()) {
-            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "A cota de cupons desta loja é insuficiente para essa quantidade.");
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT, "A cota de cupons desta loja é insuficiente para essa quantidade.");
         }
 
         cota.setCuponsGerados(cota.getCuponsGerados() + quantidade);
