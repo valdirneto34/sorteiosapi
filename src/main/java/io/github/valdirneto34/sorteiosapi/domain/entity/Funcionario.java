@@ -37,6 +37,7 @@ public class Funcionario {
     private String pin;
 
     @Column(nullable = false)
+    @Builder.Default
     private boolean ativo = true;
 
     @CreationTimestamp
