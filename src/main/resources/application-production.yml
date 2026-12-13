@@ -1,0 +1,18 @@
+# CONFIGURAÇÃO DE PRODUÇÃO (Docker)
+# Todos os valores vêm de variáveis de ambiente, sem valor padrão.
+
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET}
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    database: POSTGRESQL
+    hibernate:
+      ddl-auto: update
+    show-sql: false

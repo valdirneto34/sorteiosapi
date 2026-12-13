@@ -1,0 +1,22 @@
+# EXEMPLO: copie para application-dev.yml e preencha com os seus dados
+
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET:troque-por-uma-secret-de-dev}
+
+spring:
+  application:
+    name: sorteiosapi
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nome-do-banco
+    username: usuario-do-banco
+    password: senha-do-banco
+  jpa:
+    database: POSTGRESQL
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
