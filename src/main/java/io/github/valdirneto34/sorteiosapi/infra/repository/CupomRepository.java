@@ -27,5 +27,5 @@ public interface CupomRepository extends JpaRepository<Cupom, UUID> {
             "ORDER BY COUNT(c.id) DESC")
     List<LojaRankingDTO> findRankingLojasByCampanha(@Param("campanhaId") UUID campanhaId, Pageable pageable);
 
-    Page<Cupom> findByCampanhaId(UUID campanhaId, Pageable pageable);
+    List<Cupom> findByCampanhaId(UUID campanhaId, Pageable pageable);
 }

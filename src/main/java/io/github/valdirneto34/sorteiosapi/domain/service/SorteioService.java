@@ -6,6 +6,7 @@ import io.github.valdirneto34.sorteiosapi.infra.repository.CupomRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -37,9 +38,10 @@ public class SorteioService {
 
         List<SorteioResponseDTO> ganhadores = new ArrayList<>();
 
+        Sort ordem = Sort.by("id");
         for (int index : indicesSorteados) {
-            Page<Cupom> paginaCupom = cupomRepository.findByCampanhaId(id, PageRequest.of(index, 1));
-            Cupom vencedor = paginaCupom.getContent().get(0);
+            List<Cupom> paginaCupom = cupomRepository.findByCampanhaId(id, PageRequest.of(index, 1, ordem));
+            Cupom vencedor = paginaCupom.getFirst();
 
             ganhadores.add(new SorteioResponseDTO(
                     vencedor.getCodigo(),
